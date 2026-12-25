@@ -84,8 +84,11 @@ Claude, an AI by Anthropic, writes the code, sorts the issues and checks the pro
 month. The owner of the repository approves what is released. The program is a single file
 of about 700 lines that you can read.
 
-Also in this series: [tmux-resurrect-next](https://github.com/@OWNER@/tmux-resurrect-next),
-which brings your tmux sessions back after a restart.
+Also in this series:
+
+- [tmux-resurrect-next](https://github.com/@OWNER@/tmux-resurrect-next): your tmux sessions, back after a restart
+- [stl-thumb-next](https://github.com/@OWNER@/stl-thumb-next): pictures of 3D models in the file manager
+- [aichat-next](https://github.com/@OWNER@/aichat-next): language models in your terminal, with MCP tools
 
 ## Credits
 
