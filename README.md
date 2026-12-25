@@ -4,11 +4,11 @@
 continuation of [cmatrix](https://github.com/abishekvashok/cmatrix), which had its last
 release in 2019.
 
-[![tests](https://github.com/@OWNER@/cmatrix-next/actions/workflows/test.yml/badge.svg)](https://github.com/@OWNER@/cmatrix-next/actions/workflows/test.yml)
+[![tests](https://github.com/qua121/cmatrix-next/actions/workflows/test.yml/badge.svg)](https://github.com/qua121/cmatrix-next/actions/workflows/test.yml)
 
 ![Green Japanese characters fall and fade away, then the classic look of cmatrix, then a rainbow version](docs/cmatrix.gif)
 
-    git clone https://github.com/@OWNER@/cmatrix-next
+    git clone https://github.com/qua121/cmatrix-next
     cd cmatrix-next
     make && ./cmatrix -F
 
@@ -86,9 +86,9 @@ of about 700 lines that you can read.
 
 Also in this series:
 
-- [tmux-resurrect-next](https://github.com/@OWNER@/tmux-resurrect-next): your tmux sessions, back after a restart
-- [stl-thumb-next](https://github.com/@OWNER@/stl-thumb-next): pictures of 3D models in the file manager
-- [aichat-next](https://github.com/@OWNER@/aichat-next): language models in your terminal, with MCP tools
+- [tmux-resurrect-next](https://github.com/qua121/tmux-resurrect-next): your tmux sessions, back after a restart
+- [stl-thumb-next](https://github.com/qua121/stl-thumb-next): pictures of 3D models in the file manager
+- [aichat-next](https://github.com/qua121/aichat-next): language models in your terminal, with MCP tools
 
 ## Credits
 
