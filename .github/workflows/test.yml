@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make CFLAGS="-O2 -Wall -Wextra -Wpedantic -Werror"
+      - run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q pyte==0.8.2
+          PATH="/tmp/venv/bin:$PATH" make check

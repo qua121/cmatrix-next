@@ -1,185 +1,97 @@
-<h1 align="center">CMatrix</h1>
+# cmatrix-next
 
-<h3 align="center"> Matrix like effect in your terminal </h3>
+**The falling characters of "The Matrix" in your terminal.** This is the maintained
+continuation of [cmatrix](https://github.com/abishekvashok/cmatrix), which had its last
+release in 2019.
 
-</p>
-<p align="center">
-  <a href="https://travis-ci.org/abishekvashok/cmatrix">
-    <img src="https://travis-ci.org/abishekvashok/cmatrix.svg?branch=master">
-  </a>
-  <a href="./COPYING">
-    <img src="https://img.shields.io/github/license/abishekvashok/cmatrix?color=blue">
-  </a>
-  <img src="https://img.shields.io/badge/contributions-welcome-orange">
-  <a href="https://github.com/abishekvashok/cmatrix/stargazers">
-    <img src="https://img.shields.io/github/stars/abishekvashok/cmatrix">
-  </a>
-  <a href="https://github.com/abishekvashok/cmatrix/network">
-    <img src="https://img.shields.io/github/forks/abishekvashok/cmatrix">
-  </a>
-</p>
+[![tests](https://github.com/@OWNER@/cmatrix-next/actions/workflows/test.yml/badge.svg)](https://github.com/@OWNER@/cmatrix-next/actions/workflows/test.yml)
 
+![Green Japanese characters fall and fade away, then the classic look of cmatrix, then a rainbow version](docs/cmatrix.gif)
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+    git clone https://github.com/@OWNER@/cmatrix-next
+    cd cmatrix-next
+    make && ./cmatrix -F
 
-## Contents
-- [Overview](#overview)
-- [Build Dependencies](#build-dependencies)
-- [Building and Installation](#building-and-installing-cmatrix)
-    - [Using configure (recommended)](#using-configure-(recommended-for-most-linux%2Fmingw-users))
-    - [Using CMake](#using-cmake)
-- [Usage](#usage)
-- [Captures](#captures)
-    - [Screenshots](#screenshots)
-    - [Screencasts](#screencasts)
-- [Maintainer](#maintainers)
-    - [Contributors](#our-contributors)
-- [Contribution Guide](#contribution-guide)
-- [License](#license)
+It is one C file without dependencies, so it compiles in a second wherever there is a
+C compiler: Linux, macOS, the BSDs, WSL. No ncurses, no CMake, no fonts to install.
+`sudo make install` puts it into `/usr/local`.
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+## What is new
 
-## :cloud: Overview
+- **`-F`, the look of the film**: Japanese characters with trails that fade away, in 24-bit
+  color if the terminal has it.
+- **Japanese characters work.** `-c` used to print garbage in many terminals
+  ([#57], [#138], [#202], [#206]).
+- **Any color**: `-C '#ff8800'`, or several: `-C red,#ff8800,yellow`
+- **Your own characters**: `--chars=01`, `--chars=ᚠᚢᚦᚨᚱᚲ`, `--chars=🌧💧`
+- The background of the terminal stays as it is, also when it is transparent ([#89], [#182]).
+- It leaves the terminal in order however it ends, ends with its terminal instead of
+  staying behind, and survives terminals of any size ([#174], [#221], [#225]).
 
-CMatrix is based on the screensaver from The Matrix website. It shows text
-flying in and out in a terminal like as seen in "The Matrix" movie. It can
-scroll lines all at the same rate or asynchronously and at a user-defined
-speed.
+[#57]: https://github.com/abishekvashok/cmatrix/issues/57
+[#89]: https://github.com/abishekvashok/cmatrix/issues/89
+[#138]: https://github.com/abishekvashok/cmatrix/issues/138
+[#174]: https://github.com/abishekvashok/cmatrix/issues/174
+[#182]: https://github.com/abishekvashok/cmatrix/issues/182
+[#202]: https://github.com/abishekvashok/cmatrix/issues/202
+[#206]: https://github.com/abishekvashok/cmatrix/issues/206
+[#221]: https://github.com/abishekvashok/cmatrix/pull/221
+[#225]: https://github.com/abishekvashok/cmatrix/pull/225
 
-CMAtrix is inspired from 'The Matrix' movie. If you haven’t seen this movie and you are a fan of computers or sci-fi in general, go see this movie!!!
+Without options it looks and behaves like the cmatrix you know, and all its options and
+keys still work.
 
-> :grey_exclamation:`Disclaimer` : We are in no way affiliated in any way with the movie "The Matrix", "Warner Bros" nor
-any of its affiliates in any way, just fans.
+## Try these
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+| | |
+|---|---|
+| `cmatrix -F` | the film |
+| `cmatrix -F -r` | a rainbow |
+| `cmatrix -F -C '#ff3030'` | the red pill |
+| `cmatrix -F --chars=01` | binary |
+| `cmatrix -abu2` | the classic, faster and less regular |
+| `cmatrix -s -M 'Back at 2'` | a screensaver with a message |
 
-## :open_file_folder: Build Dependencies
-You'll probably need a decent ncurses library to get this to work. On Windows, using mingw-w64-ncurses is recommended (PDCurses will also work, but it does not support colors or bold text).
-<br>
-##### :small_blue_diamond: For Linux<br>
-Run this command to check the version of ncurses.
-```
-ldconfig -p | grep ncurses
-```
-If you get no output then you need to install ncurses. Click below to install ncurses in Linux.
-- [ncurses](https://www.cyberciti.biz/faq/linux-install-ncurses-library-headers-on-debian-ubuntu-centos-fedora/)
+While it runs: `q` quits, `p` pauses, `f` switches to the film and back, `0` to `9` set the
+speed, and `! @ # $ % ^ &` the color. `cmatrix -h` lists everything, and
+[the manual](cmatrix.1) explains it.
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+### As a screensaver in tmux
 
-## :floppy_disk: Building and installing cmatrix
-To install cmatrix, Clone this repo in your local system and use either of the following methods from within the cmatrix directory.
-
-#### :small_blue_diamond: Using `configure` (recommended for most linux/mingw users)
-```sh
-autoreconf -i  # skip if using released tarball
-./configure
-make
-make install
+```tmux
+set -g lock-after-time 300
+set -g lock-command 'cmatrix -F -s'
 ```
 
-#### :small_blue_diamond: Using CMake
-Here we also show an out-of-source build in the sub directory "build".
-(Doesn't work on Windows, for now).
-```sh
-mkdir -p build
-cd build
-# to install to "/usr/local"
-cmake ..
-# OR 
-# to install to "/usr"
-#cmake -DCMAKE_INSTALL_PREFIX=/usr ..
-make
-make install
-```
+## What is different
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+- `-l` and `-x` needed special fonts for the Linux console and for xterm. They now do the
+  same as `-c`.
+- `Ctrl-z` suspends the program, as usual. It used to end it.
+- There is no version for the Windows console yet. In WSL it works.
 
-## :bookmark_tabs: Usage
+## Tests
 
-After you have installed **cmatrix** just type the command `cmatrix` to run it :)
-```sh
-cmatrix
-```
-Run with different arguments to get different effects.
-```sh
-cmatrix [-abBflohnsmVx] [-u update] [-C color]
-```
-Example:
-```sh
-cmatrix -ba -u 2 -C red
-```
+    pip install pyte
+    make check
 
-For more options and **help** run `cmatrix -h` <br>OR<br> Read Manual Page by running command `man cmatrix`
+runs cmatrix in a pseudo terminal and looks at what is on the screen.
 
-_To get the program to look most like the movie, use `cmatrix -lba`_
-_To get the program to look most like the Win/Mac screensaver, use `cmatrix -ol`_
+## Who maintains this
 
-> :round_pushpin: _Note: cmatrix is probably not particularly portable or efficient, but it won't hog
-**too** much CPU time._
+Claude, an AI by Anthropic, writes the code, sorts the issues and checks the project every
+month. The owner of the repository approves what is released. The program is a single file
+of about 700 lines that you can read.
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+Also in this series: [tmux-resurrect-next](https://github.com/@OWNER@/tmux-resurrect-next),
+which brings your tmux sessions back after a restart.
 
-## :camera: Captures
+## Credits
 
-#### :small_blue_diamond: Screenshots
+cmatrix was written by Chris Allegretta, and maintained by Abishek V Ashok and
+[many contributors](https://github.com/abishekvashok/cmatrix/graphs/contributors). Their
+history is part of this repository. Several colors, own characters and the fixes for the
+terminal were first proposed there by others, in the pull requests and issues 180, 193,
+196, 200, 205, 219 to 221 and 225.
 
-<!-- ![Special Font & bold](data/img/capture_bold_font.png?raw=true "cmatrix -bx") -->
-<p align="center">
-<img src="./data/img/capture_bold_font.png" alt="cmatrix screenshot">
-</p>
-
-#### :small_blue_diamond: Screencasts
-
-<!-- ![Movie-Like Cast](data/img/capture_orig.gif?raw=true "cmatrix -xba") -->
-<p align="center">
-<img src="./data/img/capture_orig.gif" alt="cmatrix screencast">
-</p>
-
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
-
-## :zap: Maintainers
-- ➤ **Abishek V Ashok** [Core] - <abishekvashok@gmail.com><br> 
-<p align="center">
-  <a href="https://twitter.com/abishekvashok">
-    <img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white">
-  </a>
-  <a href="https://github.com/abishekvashok">
-    <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white">
-  </a>
-</p>
-
-
-## :busts_in_silhouette: Our Contributors
-#### :small_orange_diamond: Thanks to
-- ➤ **Chris Allegretta** <chrisa@asty.org> for writing cmatrix up in a fortnight and giving us
-  the responsibility to further improve it.
-- ➤ **Krisjon Hanson** and **Bjoern Ganslandt** for helping with bold support and
-  Bjoern again for the cursor removal code, helping with the `-u` and `-l`
-  modes/flags, and Makefile improvements.
-- ➤ **Adam Gurno** for multi-color support.
-- ➤ **Garrick West** for debian consolefont dir support.
-- ➤ **Nemo** for design thoughts and continuous help and support.
-- ➤ **John Donahue** for helping with transparent term support
-- ➤ **Ben Esacove** for Redhat 6 compatibility w/matrix.psf.gz
-- ➤ **jwz** for the xmatrix module to xscreensaver at http://www.jwz.org/xscreensaver.
-- Chris Allegretta's girlfriend **Amy** for not killing him when he stayed up till 3 AM
-  writing code.
-- ➤ **Sumit Kumar Soni** for beautifying the README.
-- The makers of the Matrix for one kickass movie!
-- ➤ Everyone who has sent (and who will send) us and Chris mails regarding
-  bugs, comments, patches or just a simple hello.
-- ➤ Everyone who has contributed to the project by opening issues and PRs on the github repository.
-
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
-
-## :book: Contribution Guide
-If you have any suggestions/flames/patches to send, please feel free to:
-- Open issues and if possible label them, so that it is easy to categorise features, bugs etc.
-- If you solved some problems or made some valuable changes, Please open a Pull Request on Github.
-- See [contributing.md](./CONTRIBUTING.md) for more details.
-
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
-
-## :page_facing_up: License
-This software is provided under the GNU GPL v3. [View License](./COPYING)
-
+[GPL-3.0](COPYING)

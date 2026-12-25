@@ -1,101 +1,111 @@
-.TH CMatrix 1 "Mon May 3 1999"
+.TH CMATRIX 1 "December 2026" "cmatrix 3.0.0"
 .SH NAME
-CMatrix
+cmatrix \- the falling characters of "The Matrix" in a terminal
 .SH SYNOPSIS
 .B cmatrix
-[\-abBflohnsmVx] [\-u update] [\-C color]
+.RI [ options ]
 .SH DESCRIPTION
-Shows a scrolling 'Matrix' like screen in Linux
-.SS OPTIONS
+Shows text that falls down the screen, as in the film "The Matrix".
+.SH OPTIONS
 .TP
-.I "\-a"
-Asynchronous scroll
+.BR \-F ", " \-\-film
+Fading trails and Japanese characters, as in the film.
 .TP
-.I "\-b"
-Bold characters on
+.B \-c
+Japanese characters.
 .TP
-.I "\-B"
-All bold characters (overrides \-b)
+.BI \-\-chars= TEXT
+Use the characters of
+.IR TEXT .
+They can be wide, like emoji.
 .TP
-.I "\-f"
-Force the linux $TERM type to be on
+.BI \-C " COLOR"
+One of green (the default), red, blue, white, yellow, cyan, magenta and black, or
+.IR #rrggbb .
+Several of them with commas in between are mixed.
 .TP
-.I "\-l"
-Linux mode (sets "matrix.fnt" font in console)
+.B \-r
+Rainbow.
 .TP
-.I "\-o"
-Use old-style scrolling
+.B \-m
+Lambda mode: every character is a lambda.
 .TP
-.I "\-c"
-Only print the shadows of letters 
+.BR \-b ", " \-B ", " \-n
+Some, all or no characters are bold. The default is none.
 .TP
-.I "\-L"
-Locks cmatrix, Unable to quit
+.B \-a
+Asynchronous scroll: columns move at different speeds.
 .TP
-.I "\-h, \-?"
-Print usage and exit
+.B \-o
+Old-style scrolling: whole columns move down.
 .TP
-.I "\-r"
-"Rainbow" mode, rainbow colored character
+.B \-k
+Characters change while they fall.
 .TP
-.I "\-k"
-Every characters change 
+.BI \-u " DELAY"
+Time between two frames in hundredths of a second, from 0 to 10. The default is 4.
 .TP
-.I "\-n"
-No bold characters (overrides \-b and \-B)
+.BI \-M " MESSAGE"
+Show a message in the center. It can have several lines.
 .TP
-.I "\-s"
-"Screensaver" mode, exits on first keystroke
+.B \-s
+Screensaver: end at the first key.
 .TP
-.I "\-m"
-"Lambda" mode, every character becomes a lambda
+.B \-L
+Lock: ignore keys and Ctrl-c. To end it, send it a signal from another terminal, for
+example with
+.BR "pkill cmatrix" .
+This does not protect a computer from somebody who can open another terminal.
 .TP
-.I "\-x"
-X window mode, use if your xterm is using mtx.pcf
+.BI \-t " TTY"
+Draw on this terminal.
 .TP
-.I "\-V"
-Print version information and exit
+.BI \-\-colors= N
+Use 8 or 256 colors, or
+.BR 24bit .
+Normally the variables TERM and COLORTERM tell what the terminal can do.
 .TP
-.I "\-u delay"
-Screen update delay 0 - 9, default 4
+.BI \-\-frames= N
+End after
+.I N
+frames.
 .TP
-.I "\-C color"
-Use this color for matrix (default green).
-Valid colors are green, red, blue, white, yellow, cyan, magenta and black.
+.BI \-\-seed= N
+Show the same rain every time.
 .TP
-.I "\-M message"
-Add a message in the center of cmatrix
+.B \-f
+Use 8 colors, as on the Linux console.
 .TP
-.I "\-t tty"
-Set tty to use
-.SS KEYSTROKES
-The following keystrokes are available during execution (unavailable in
-\-s mode)
+.BR \-l ", " \-x
+The same as
+.BR \-c .
+Earlier versions needed special fonts for these.
 .TP
-.I "a"
-Toggle asynchronous scroll
+.BR \-V ", " \-h
+Print the version, or a summary of the options.
+.SH KEYS
 .TP
-.I "b"
-Random bold characters
+.B q
+quit
 .TP
-.I "B"
-All bold characters
+.B p
+pause
 .TP
-.I "n"
-Turn off bold characters
+.B f
+switch to the look of the film and back
 .TP
-.I "0\-9"
-Adjust update speed
+.B c
+switch to Japanese characters and back
 .TP
-.I "! @ # $ % ^ & )"
-Change the color of the matrix to the corresponding color:
-! \- red, @ \- green, # \- yellow, $ \- blue, % \- magenta, ^ \- cyan,
-& \- white, ) \- black.
+.B a b B n r m L
+as the options
 .TP
-.I "q"
-Quit the program
-.SH BUGS
-This program is very CPU intensive.  Don't be surprised if it eats up over
-40% of your CPU at times.
-.SH HOMEPAGE
-http://www.github.com/abishekvashok/cmatrix
+.B 0 \- 9
+delay between two frames
+.TP
+.B ! @ # $ % ^ &
+red, green, yellow, blue, magenta, cyan, white
+.SH AUTHORS
+Chris Allegretta, Abishek V Ashok and many others. See the file AUTHORS.
+.SH SEE ALSO
+https://github.com/@OWNER@/cmatrix-next
