@@ -12,8 +12,9 @@ release in 2019.
     cd cmatrix-next
     make && ./cmatrix -F
 
-It is one C file without dependencies, so it compiles in a second wherever there is a
-C compiler: Linux, macOS, the BSDs, WSL. No ncurses, no CMake, no fonts to install.
+It is one C file without dependencies, so it compiles in a second on Linux, macOS and
+WSL. No ncurses, no CMake, no fonts to install. The BSDs should work as well, but have not
+been tried yet.
 `sudo make install` puts it into `/usr/local`.
 
 ## What is new
