@@ -3,7 +3,7 @@
 
 Needs pyte (pip install pyte). CMATRIX=/path/to/cmatrix tests another program.
 """
-import fcntl, os, pty, re, resource, select, signal, struct, sys, termios, time, unittest
+import faulthandler, fcntl, os, pty, re, resource, select, signal, struct, sys, termios, time, unittest
 
 import pyte
 
@@ -79,10 +79,12 @@ class Terminal:
                 self.status = os.waitstatus_to_exitcode(status)
         return self.status is not None
 
-    def wait_end(self, seconds=2):
+    def wait_end(self, seconds=20):
         end = time.time() + seconds
         while time.time() < end and not self.ended():
             self.run(0.05)
+        while self.ended() and select.select([self.master], [], [], 0)[0]:
+            self.run(0.05)  # the rest of the output
         return self.ended()
 
     def key(self, text):
@@ -98,7 +100,10 @@ class Terminal:
     def close(self):
         if not self.ended():
             os.kill(self.pid, signal.SIGKILL)
-            os.waitpid(self.pid, 0)
+        # On macOS, a process only ends when everything that it has written was read.
+        while not self.ended():
+            if select.select([self.master], [], [], 0.02)[0]:
+                os.read(self.master, 1 << 16)
         for fd in (self.master, self.slave):
             try:
                 os.close(fd)
@@ -221,7 +226,7 @@ class Tests(unittest.TestCase):
         for size in ((1, 1), (2, 2), (3, 5), (1, 80), (24, 1)):
             for args in ([], ["-F"], ["-o"], ["-M", "a message"], ["--chars=漢"]):
                 t = self.start("--frames=30", "-u0", *args, rows=size[0], cols=size[1])
-                self.assertTrue(t.wait_end(4), (size, args))
+                self.assertTrue(t.wait_end(), (size, args))
                 self.assertEqual(0, t.status, (size, args))
 
     def test_without_term(self):             # 174 220
@@ -232,7 +237,7 @@ class Tests(unittest.TestCase):
     def test_same_seed_same_rain(self):
         def output(seed, *args):
             t = self.start(f"--seed={seed}", "--frames=60", "-u0", *args)
-            t.wait_end(4)
+            t.wait_end()
             return t.output
         for args in ([], ["-F"], ["-o", "-r"]):
             self.assertEqual(output(7, *args), output(7, *args))
@@ -288,4 +293,5 @@ class Tests(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    faulthandler.dump_traceback_later(150, exit=True)  # if a test waits forever, say where
     unittest.main(verbosity=1)
