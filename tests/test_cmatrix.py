@@ -36,9 +36,10 @@ class Terminal:
                 self.act_as_shell()
             os.execve(PROGRAM, [PROGRAM, *args], environment)
 
-    @staticmethod
-    def act_as_shell():
-        """Starts the program as a job, which Ctrl-z can stop. Returns in the job."""
+    def act_as_shell(self):
+        """Starts the program as a job, which Ctrl-z can stop. Returns in the job. When that
+        ends, it says whether the terminal is as before: on macOS, nobody can look at it
+        any more when the shell has ended, too."""
         signal.signal(signal.SIGTTOU, signal.SIG_IGN)
         job = os.fork()
         if job == 0:
@@ -46,9 +47,12 @@ class Terminal:
             os.tcsetpgrp(0, os.getpid())
             signal.signal(signal.SIGTTOU, signal.SIG_DFL)
             return
+        for number in (signal.SIGTERM, signal.SIGHUP):
+            signal.signal(number, lambda number, _: os.kill(job, number))
         while True:
             _, status = os.waitpid(job, os.WUNTRACED)
             if not os.WIFSTOPPED(status):
+                os.write(1, b"RESTORED" if termios.tcgetattr(0) == self.before else b"CHANGED")
                 os._exit(os.waitstatus_to_exitcode(status))
             os.tcsetpgrp(0, os.getpgrp())
             os.write(1, b"STOPPED")
@@ -170,15 +174,14 @@ class Tests(unittest.TestCase):
 
     def test_terminal_is_restored(self):
         for how in ("q", "\x03", "\x1c", signal.SIGTERM, signal.SIGHUP):
-            t = self.start("-F").run(0.2)
+            t = self.start("-F", shell=True).run(0.4)
             if isinstance(how, str):
                 t.key(how)
             else:
                 os.kill(t.pid, how)
             self.assertTrue(t.wait_end(), how)
             self.assertEqual(0, t.status, how)
-            self.assertTrue(t.output.endswith(b"\x1b[?25h\x1b[?1049l"), how)
-            self.assertEqual(t.before, termios.tcgetattr(t.slave), how)
+            self.assertTrue(t.output.endswith(b"\x1b[?25h\x1b[?1049lRESTORED"), (how, t.output[-60:]))
 
     def test_screensaver(self):
         t = self.start("-s").run(0.2)
