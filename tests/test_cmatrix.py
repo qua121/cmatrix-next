@@ -3,7 +3,7 @@
 
 Needs pyte (pip install pyte). CMATRIX=/path/to/cmatrix tests another program.
 """
-import faulthandler, fcntl, os, pty, re, resource, select, signal, struct, sys, termios, time, unittest
+import fcntl, os, pty, re, resource, select, signal, struct, sys, termios, time, traceback, unittest
 
 import pyte
 
@@ -17,6 +17,7 @@ class Terminal:
         self.stream = pyte.ByteStream(self.screen)
         self.output = b""
         self.status = None
+        self.at_end = False
         self.master, slave = pty.openpty()
         self.slave = slave
         self.resize(rows, cols)
@@ -59,12 +60,23 @@ class Terminal:
         fcntl.ioctl(self.slave, termios.TIOCSWINSZ, struct.pack("HHHH", rows, cols, 0, 0))
         self.screen.resize(rows, cols)
 
+    def has_output(self, seconds):
+        if self.at_end:
+            time.sleep(seconds)
+        return not self.at_end and bool(select.select([self.master], [], [], seconds)[0])
+
+    def read(self):
+        """There is nothing more to read on macOS when the program has ended."""
+        data = os.read(self.master, 1 << 16)
+        self.at_end = not data
+        return data
+
     def run(self, seconds=0.4):
         """Reads what the program writes. Returns when it ends, or after some time."""
         end = time.time() + seconds
         while time.time() < end:
-            if select.select([self.master], [], [], 0.02)[0]:
-                data = os.read(self.master, 1 << 16)
+            if self.has_output(0.02):
+                data = self.read()
                 self.output += data
                 # pyte does not know synchronized output and italic letters of it
                 self.stream.feed(re.sub(rb"\x1b\[\?2026[hl]", b"", data))
@@ -83,7 +95,7 @@ class Terminal:
         end = time.time() + seconds
         while time.time() < end and not self.ended():
             self.run(0.05)
-        while self.ended() and select.select([self.master], [], [], 0)[0]:
+        while self.ended() and self.has_output(0):
             self.run(0.05)  # the rest of the output
         return self.ended()
 
@@ -102,8 +114,8 @@ class Terminal:
             os.kill(self.pid, signal.SIGKILL)
         # On macOS, a process only ends when everything that it has written was read.
         while not self.ended():
-            if select.select([self.master], [], [], 0.02)[0]:
-                os.read(self.master, 1 << 16)
+            if self.has_output(0.02):
+                self.read()
         for fd in (self.master, self.slave):
             try:
                 os.close(fd)
@@ -293,5 +305,6 @@ class Tests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    faulthandler.dump_traceback_later(150, exit=True)  # if a test waits forever, say where
+    signal.alarm(150)  # if a test waits forever, end there with a traceback
+    signal.signal(signal.SIGALRM, lambda *_: sys.exit("".join(traceback.format_stack())))
     unittest.main(verbosity=1)
