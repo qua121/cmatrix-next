@@ -3,7 +3,7 @@
 Numbers are issues and pull requests of
 [abishekvashok/cmatrix](https://github.com/abishekvashok/cmatrix/issues).
 
-### 3.0.0, unreleased
+### 3.0.0, 2026-12-26
 
 The first release as cmatrix-next. The options, keys and the default look are those of
 cmatrix 2.0.
