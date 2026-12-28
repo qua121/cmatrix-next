@@ -5,8 +5,8 @@ Numbers are issues and pull requests of
 
 ### 3.0.0, 2026-12-26
 
-The first release as cmatrix-next. The options, keys and the default look are those of
-cmatrix 2.0.
+The first release of kanafall. It grew out of cmatrix 2.0, and has its options, keys and
+default look. The command is `kanafall`.
 
 - The program is a single C file that needs no library. Building it with the wrong
   variant of ncurses, or with two of them, was behind many errors. (81, 116, 161, 163,

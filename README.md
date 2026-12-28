@@ -1,23 +1,29 @@
-# cmatrix-next
+# kanafall
 
-**The falling characters of "The Matrix" in your terminal.** This is the maintained
-continuation of [cmatrix](https://github.com/abishekvashok/cmatrix), which had its last
-release in 2019.
+**The falling characters of "The Matrix" in your terminal.** Kana that fall, with trails
+that fade away as in the film.
 
-[![tests](https://github.com/qua121/cmatrix-next/actions/workflows/test.yml/badge.svg)](https://github.com/qua121/cmatrix-next/actions/workflows/test.yml)
+[![tests](https://github.com/qua121/kanafall/actions/workflows/test.yml/badge.svg)](https://github.com/qua121/kanafall/actions/workflows/test.yml)
 
-![Green Japanese characters fall and fade away, then the classic look of cmatrix, then a rainbow version](docs/cmatrix.gif)
+![Green Japanese characters fall and fade away, then the classic look of cmatrix, then a rainbow version](docs/kanafall.gif)
 
-    git clone https://github.com/qua121/cmatrix-next
-    cd cmatrix-next
-    make && ./cmatrix -F
+    git clone https://github.com/qua121/kanafall
+    cd kanafall
+    make && ./kanafall -F
 
 It is one C file without dependencies, so it compiles in a second on Linux, macOS and
 WSL. No ncurses, no CMake, no fonts to install. The BSDs should work as well, but have not
 been tried yet.
 `sudo make install` puts it into `/usr/local`.
 
-## What is new
+## Where it comes from
+
+kanafall grew out of [cmatrix](https://github.com/abishekvashok/cmatrix), which had its last
+release in 2019. The program is written anew; the options, the keys and the classic look are
+those of cmatrix, so `kanafall` alone looks and behaves like the cmatrix you know. Both can
+be installed side by side.
+
+What is new:
 
 - **`-F`, the look of the film**: Japanese characters with trails that fade away, in 24-bit
   color if the terminal has it.
@@ -39,32 +45,29 @@ been tried yet.
 [#221]: https://github.com/abishekvashok/cmatrix/pull/221
 [#225]: https://github.com/abishekvashok/cmatrix/pull/225
 
-Without options it looks and behaves like the cmatrix you know, and all its options and
-keys still work.
-
 ## Try these
 
 | | |
 |---|---|
-| `cmatrix -F` | the film |
-| `cmatrix -F -r` | a rainbow |
-| `cmatrix -F -C '#ff3030'` | the red pill |
-| `cmatrix -F --chars=01` | binary |
-| `cmatrix -abu2` | the classic, faster and less regular |
-| `cmatrix -s -M 'Back at 2'` | a screensaver with a message |
+| `kanafall -F` | the film |
+| `kanafall -F -r` | a rainbow |
+| `kanafall -F -C '#ff3030'` | the red pill |
+| `kanafall -F --chars=01` | binary |
+| `kanafall -abu2` | the classic, faster and less regular |
+| `kanafall -s -M 'Back at 2'` | a screensaver with a message |
 
 While it runs: `q` quits, `p` pauses, `f` switches to the film and back, `0` to `9` set the
-speed, and `! @ # $ % ^ &` the color. `cmatrix -h` lists everything, and
-[the manual](cmatrix.1) explains it.
+speed, and `! @ # $ % ^ &` the color. `kanafall -h` lists everything, and
+[the manual](kanafall.1) explains it.
 
 ### As a screensaver in tmux
 
 ```tmux
 set -g lock-after-time 300
-set -g lock-command 'cmatrix -F -s'
+set -g lock-command 'kanafall -F -s'
 ```
 
-## What is different
+## What is different from cmatrix
 
 - `-l` and `-x` needed special fonts for the Linux console and for xterm. They now do the
   same as `-c`.
@@ -76,7 +79,7 @@ set -g lock-command 'cmatrix -F -s'
     pip install pyte
     make check
 
-runs cmatrix in a pseudo terminal and looks at what is on the screen.
+runs kanafall in a pseudo terminal and looks at what is on the screen.
 
 ## Who maintains this
 
@@ -86,9 +89,9 @@ of about 700 lines that you can read.
 
 Also in this series:
 
-- [tmux-resurrect-next](https://github.com/qua121/tmux-resurrect-next): your tmux sessions, back after a restart
-- [stl-thumb-next](https://github.com/qua121/stl-thumb-next): pictures of 3D models in the file manager
-- [aichat-next](https://github.com/qua121/aichat-next): language models in your terminal, with MCP tools
+- [tmux-encore](https://github.com/qua121/tmux-encore): your tmux sessions, back after a restart
+- [meshglance](https://github.com/qua121/meshglance): pictures of 3D models in the file manager
+- [termparley-ai](https://github.com/qua121/termparley-ai): language models in your terminal, with MCP tools
 
 ## Credits
 

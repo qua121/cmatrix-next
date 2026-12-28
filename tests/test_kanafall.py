@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Runs cmatrix in a pseudo terminal and looks at the screen.
+"""Runs kanafall in a pseudo terminal and looks at the screen.
 
-Needs pyte (pip install pyte). CMATRIX=/path/to/cmatrix tests another program.
+Needs pyte (pip install pyte). KANAFALL=/path/to/kanafall tests another program.
 """
 import fcntl, os, pty, re, resource, select, signal, struct, sys, termios, time, traceback, unittest
 
 import pyte
 
-PROGRAM = os.environ.get("CMATRIX", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cmatrix"))
+PROGRAM = os.environ.get("KANAFALL", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kanafall"))
 KATAKANA = {chr(c) for c in range(0xFF66, 0xFF9E)}
 
 

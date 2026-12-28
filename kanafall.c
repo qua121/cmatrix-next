@@ -1,29 +1,29 @@
 /*
-    cmatrix.c - the falling characters of "The Matrix" in a terminal
+    kanafall.c - the falling characters of "The Matrix" in a terminal
 
     Copyright (C) 1999-2017 Chris Allegretta
     Copyright (C) 2017-2023 Abishek V Ashok
-    Copyright (C) 2026 The cmatrix-next contributors
+    Copyright (C) 2026 The kanafall contributors
 
-    This file is part of cmatrix.
+    This file is part of kanafall.
 
-    cmatrix is free software: you can redistribute it and/or modify
+    kanafall is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation, either version 3 of the License, or
     (at your option) any later version.
 
-    cmatrix is distributed in the hope that it will be useful,
+    kanafall is distributed in the hope that it will be useful,
     but WITHOUT ANY WARRANTY; without even the implied warranty of
     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with cmatrix. If not, see <http://www.gnu.org/licenses/>.
+    along with kanafall. If not, see <http://www.gnu.org/licenses/>.
 
     This program talks to the terminal with escape sequences only. It needs
     nothing but a C99 compiler and a POSIX system:
 
-        cc -O2 -o cmatrix cmatrix.c
+        cc -O2 -o kanafall kanafall.c
 */
 
 #define _DEFAULT_SOURCE
@@ -245,7 +245,7 @@ static void leave_screen(void) {
 static void die(const char *format, ...) {
     va_list args;
     leave_screen();
-    fputs("cmatrix: ", stderr);
+    fputs("kanafall: ", stderr);
     va_start(args, format);
     vfprintf(stderr, format, args);
     va_end(args);
@@ -612,7 +612,7 @@ static bool parse_colors(const char *text) {
 }
 
 static void usage(void) {
-    puts("Usage: cmatrix [options]\n"
+    puts("Usage: kanafall [options]\n"
          "\n"
          "  -F, --film            fading trails and Japanese characters, as in the film\n"
          "  -c                    Japanese characters\n"
@@ -738,7 +738,7 @@ int main(int argc, char *argv[]) {
         case FRAMES: opt.frames = atol(optarg); break;
         case SEED: random_state = strtoull(optarg, NULL, 10) * 2654435761u + 1; break;
         case 'h': usage(); return 0;
-        case 'V': puts("CMatrix version " VERSION " (cmatrix-next)"); return 0;
+        case 'V': puts("kanafall " VERSION); return 0;
         default: usage(); return EXIT_FAILURE;
         }
     }
